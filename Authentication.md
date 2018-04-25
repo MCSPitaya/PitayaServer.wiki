@@ -92,7 +92,7 @@ or
 ### 2.1: Checking Email Availability
 To check if a given email address is available, contact the authentication server with a GET request under the endpoint `/auth/emailAvailable?email=...`. This will check if the email address provided in the `email` GET-parameter is available and respond in the same format as _2.0: Checking User Availability_.
 
-### 2: User Registration
+### 2.2: User Registration
 The client contacts the authentication server with a POST-request to the endpoint `/auth/register` with the following payload:
 
 ```json
