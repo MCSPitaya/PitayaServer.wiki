@@ -1,11 +1,20 @@
 # Authentication
 
-The authentication scheme used is based on JWT and derived from the OAuth2 [RFC6749](https://tools.ietf.org/html/rfc6749)
+The authentication scheme used is based on [JWT](https://jwt.io/introduction/) and derived from the OAuth2 [RFC6749](https://tools.ietf.org/html/rfc6749).
 The JWT Tokens contain only the userId, the creation time and the expiration time. They are signed using [HMAC-SHA512](https://en.wikipedia.org/wiki/HMAC) and passwords are hashed using [BCrypt](https://en.wikipedia.org/wiki/Bcrypt).
 
 There exist 2 types of tokens: Access tokens and refresh Tokens. The access token is short-lived and is used to access all API endpoints. The refresh token has a longer life-time and can be used to obtain a new access token if the old one has expired.
 
 The current implementation uses JWT tokens for both token types, however for the client the token type is irrelevant. The server may at any point replace the token formats as long as it still adheres to the authentication protocol defined hereafter.
+
+The following is an example of the data encoded in each token:
+```json
+{
+  "sub": "1",
+  "iat": 1524643457,
+  "exp": 1524644357
+}
+```
 
 ## 0: Endpoints
 The authentication system exposes multiple endpoints:
