@@ -1,5 +1,3 @@
-# Authentication
-
 The authentication scheme used is based on [JWT](https://jwt.io/introduction/) and derived from the OAuth2 [RFC6749](https://tools.ietf.org/html/rfc6749).
 The JWT Tokens contain only the userId, the creation time and the expiration time. They are signed using [HMAC-SHA512](https://en.wikipedia.org/wiki/HMAC) and passwords are hashed using [BCrypt](https://en.wikipedia.org/wiki/Bcrypt).
 
@@ -16,7 +14,7 @@ The following is an example of the data encoded in each token:
 }
 ```
 
-## 0: Endpoints
+# 0: Endpoints
 The authentication system exposes multiple endpoints:
 * /auth/register
 * /auth/login
@@ -25,8 +23,8 @@ The authentication system exposes multiple endpoints:
 * /auth/usernameAvailable
 * /auth/emailAvailable
 
-## 1: Authentication Protocol
-### 1.0: Login
+# 1: Authentication Protocol
+## 1.0: Login
 The client contacts the authentication server with a POST-request to the `/auth/login` endpoint with the following payload:
 ```json
 {
@@ -46,7 +44,7 @@ The authentication server will authenticate the user and - if the credentials ar
 ```
 Note: while the two tokens look very similar they are actually distinct and incompatible. The API endpoints will reject the refresh token as invalid.
 
-### 1.1: API Access
+## 1.1: API Access
 All API endpoints are protected and only accessible with proper authentication. Therefore in all API requests the client has to send its access token in the request header using the format:
 
 ```
@@ -57,12 +55,12 @@ If the access token is ever rejected (error code `401 - Unauthorized`) it must b
 
 Note: Before issuing large requests (i.e. file upload) it is recommended to first test the access token by issuing a GET-request to the endpoint `/heartbeat`. If this fails with the error code `401 - Unauthorized`, the token has expired and must be refreshed. Testing the token using the `/hearbeat` endpoint does however _not_ guarantee that the token will be accepted in the subsequent requests as it may expire in between. Therefore proper expiration handling must be implemented for all requests.
 
-### 1.2: Token Renewal
+## 1.2: Token Renewal
 If the access token ever expires a fresh one can be obtained as long as the refresh token is still valid. To obtain a new token pair, the client must issue a POST-request to the `/auth/refresh` endpoint and authenticate itself using the refresh token. The authentication is done in the same header format as used in step _1.1: API Access_.
 
 The authentication server validates the refresh token and - if valid - respond with a new token pair analogous to the response in _1.0: Login_. The client must replace both its access token and its refresh token with the newly received ones.
 
-### 1.3: Logout
+## 1.3: Logout
 If the client wishes to log out, it must simply discard both tokens locally. Using JWT the server does not need to be contacted.
 
 However an `/auth/logout` endpoint still exists and is suggested to be used to ensure full compatibility of the client with potentially changing token systems. The client should always issue a POST-request to the `/auth/logout` endpoint and authenticate using its _refresh_ token. If a token system is used that supports token revocation, the server will then revoke the refresh token. The access token will however remain valid until it expires on its own.
@@ -77,8 +75,8 @@ If the logout process has been successful the server will respond with the follo
 
 If the server responds with the error code `401 - Unauthorized` the refresh token has already expired.
 
-## User Registration
-### 2.0: Checking User Availability
+# User Registration
+## 2.0: Checking User Availability
 To check if a given username is available, contact the authentication server with a GET request under the endpoint `/auth/usernameAvailable?username=...`. This will check if the username provided in the `username` GET-parameter is available and respond in the format:
 
 ```json
@@ -89,10 +87,10 @@ or
 { "available":false }
 ```
 
-### 2.1: Checking Email Availability
+## 2.1: Checking Email Availability
 To check if a given email address is available, contact the authentication server with a GET request under the endpoint `/auth/emailAvailable?email=...`. This will check if the email address provided in the `email` GET-parameter is available and respond in the same format as _2.0: Checking User Availability_.
 
-### 2.2: User Registration
+## 2.2: User Registration
 The client contacts the authentication server with a POST-request to the endpoint `/auth/register` with the following payload:
 
 ```json
