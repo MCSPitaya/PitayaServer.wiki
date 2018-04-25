@@ -42,7 +42,12 @@ The authentication server will authenticate the user and - if the credentials ar
   "refreshToken":"eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIxIiwiaWF0IjoxNTI0NjQzNDU3LCJleHAiOjE1MjQ2NDcwNTd9.ZX5JkcppU75cyQ4l7TCs-n4VuWiyuYXSOSleauVBBmi7LANlwYwqvivKvP5_tTbeLxrYglunU37xSbEsiipwng"
 }
 ```
-Note: while the two tokens look very similar they are actually distinct and incompatible. The API endpoints will reject the refresh token as invalid.
+
+Note: while the two tokens look very similar they are actually distinct and incompatible. The API endpoints will reject the refresh token as invalid and the authentication endpoint will reject the access token as invalid.
+
+### Error Codes
+* `401 - Unauthorized`: the credentials were invalid
+* `400 - Bad Request`: the request payload has an invalid structure
 
 ## 1.1: API Access
 All API endpoints are protected and only accessible with proper authentication. Therefore in all API requests the client has to send its access token in the request header using the format:
@@ -55,10 +60,20 @@ If the access token is ever rejected (error code `401 - Unauthorized`) it must b
 
 Note: Before issuing large requests (i.e. file upload) it is recommended to first test the access token by issuing a GET-request to the endpoint `/heartbeat`. If this fails with the error code `401 - Unauthorized`, the token has expired and must be refreshed. Testing the token using the `/hearbeat` endpoint does however _not_ guarantee that the token will be accepted in the subsequent requests as it may expire in between. Therefore proper expiration handling must be implemented for all requests.
 
+### Error Codes
+* `401 - Unauthorized`: The access token is missing, invalid or expired
+  * if logged in, proceed to _0.2: Token Renewal_
+  * otherwise proceed to _0.0: Login_
+
 ## 1.2: Token Renewal
 If the access token ever expires a fresh one can be obtained as long as the refresh token is still valid. To obtain a new token pair, the client must issue a POST-request to the `/auth/refresh` endpoint and authenticate itself using the refresh token. The authentication is done in the same header format as used in step _1.1: API Access_.
 
 The authentication server validates the refresh token and - if valid - respond with a new token pair analogous to the response in _1.0: Login_. The client must replace both its access token and its refresh token with the newly received ones.
+
+If the server responds with the error code `401 - Unauthorized` the refresh token as expired. In this case no recovery option exists. The user must log in again to obtain a new token pair.
+
+### Error Codes
+* `401 - Unauthorized`: the refresh token has expired. proceed to _1.0: Login_
 
 ## 1.3: Logout
 If the client wishes to log out, it must simply discard both tokens locally. Using JWT the server does not need to be contacted.
@@ -73,7 +88,10 @@ If the logout process has been successful the server will respond with the follo
 }
 ```
 
-If the server responds with the error code `401 - Unauthorized` the refresh token has already expired.
+If the server responds with the error code `401 - Unauthorized` the refresh token has already expired and the user has therefore already been implicitly logged out.
+
+### Error Codes
+* `401 - Unauthorized`: refresh token invalid or already expired. Can be ignored.
 
 # User Registration
 ## 2.0: Checking User Availability
@@ -87,8 +105,14 @@ or
 { "available":false }
 ```
 
+### Error Codes
+* `400 - Bad Request`: missing `username` parameter
+
 ## 2.1: Checking Email Availability
 To check if a given email address is available, contact the authentication server with a GET request under the endpoint `/auth/emailAvailable?email=...`. This will check if the email address provided in the `email` GET-parameter is available and respond in the same format as _2.0: Checking User Availability_.
+
+### Error Codes
+* `400 - Bad Request`: missing `email` parameter
 
 ## 2.2: User Registration
 The client contacts the authentication server with a POST-request to the endpoint `/auth/register` with the following payload:
@@ -103,3 +127,6 @@ The client contacts the authentication server with a POST-request to the endpoin
 ```
 
 The authentication server will validate the inputs and - if the username and email are both available - create a user with the given information. If the registration completes successfully, the server will directly authenticate the newly created user and respond with a valid token pair as in _1.0: Login_.
+
+### Error Codes
+* `400 - Bad Request`: payload structure or content invalid or username/email already taken
