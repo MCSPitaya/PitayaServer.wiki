@@ -62,8 +62,8 @@ Note: Before issuing large requests (i.e. file upload) it is recommended to firs
 
 ### Error Codes
 * `401 - Unauthorized`: The access token is missing, invalid or expired
-  * if logged in, proceed to _0.2: Token Renewal_
-  * otherwise proceed to _0.0: Login_
+  * if logged in, proceed to _1.2: Token Renewal_
+  * otherwise proceed to _1.0: Login_
 
 ## 1.2: Token Renewal
 If the access token ever expires a fresh one can be obtained as long as the refresh token is still valid. To obtain a new token pair, the client must issue a POST-request to the `/auth/refresh` endpoint and authenticate itself using the refresh token. The authentication is done in the same header format as used in step _1.1: API Access_.
