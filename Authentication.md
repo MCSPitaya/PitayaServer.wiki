@@ -58,7 +58,7 @@ Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIxIiwiaWF0IjoxNTI0NjQzNDU3L
 
 If the access token is ever rejected (error code `401 - Unauthorized`) it must be considered as expired. In this case the client must proceed to step _1.2: Token Renewal_ before repeating the request.
 
-Note: Before issuing large requests (i.e. file upload) it is recommended to first test the access token by issuing a GET-request to the endpoint `/heartbeat`. If this fails with the error code `401 - Unauthorized`, the token has expired and must be refreshed. Testing the token using the `/hearbeat` endpoint does however _not_ guarantee that the token will be accepted in the subsequent requests as it may expire in between. Therefore proper expiration handling must be implemented for all requests.
+Note: Before issuing large requests (i.e. file upload) it is recommended to first test the access token by issuing a GET-request to the endpoint `/api/heartbeat`. If this fails with the error code `401 - Unauthorized`, the token has expired and must be refreshed. Testing the token using the `/api/hearbeat` endpoint does however _not_ guarantee that the token will be accepted in the subsequent requests as it may expire in between. Therefore proper expiration handling must be implemented for all requests.
 
 ### Error Codes
 * `401 - Unauthorized`: The access token is missing, invalid or expired
