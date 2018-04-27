@@ -1,7 +1,7 @@
 The authentication scheme used is based on [JWT](https://jwt.io/introduction/) and derived from the OAuth2 [RFC6749](https://tools.ietf.org/html/rfc6749).
 The JWT Tokens contain only the userId, the creation time and the expiration time. They are signed using [HMAC-SHA512](https://en.wikipedia.org/wiki/HMAC) and passwords are hashed using [BCrypt](https://en.wikipedia.org/wiki/Bcrypt).
 
-There exist 2 types of tokens: Access tokens and refresh Tokens. The access token is short-lived and is used to access all API endpoints. The refresh token has a longer life-time and can be used to obtain a new access token if the old one has expired.
+There exist 2 types of tokens: Access tokens and refresh tokens. The access token is short-lived and is used to access all API endpoints. The refresh token has a longer life-time and can be used to obtain a new access token if the old one has expired. The refresh tokens are also persisted in the database and are revoked upon refresh or logout.
 
 The current implementation uses JWT tokens for both token types, however for the client the token type is irrelevant. The server may at any point replace the token formats as long as it still adheres to the authentication protocol defined hereafter.
 
@@ -68,17 +68,17 @@ Note: Before issuing large requests (i.e. file upload) it is recommended to firs
 ## 1.2: Token Renewal
 If the access token ever expires a fresh one can be obtained as long as the refresh token is still valid. To obtain a new token pair, the client must issue a POST-request to the `/auth/refresh` endpoint and authenticate itself using the refresh token. The authentication is done in the same header format as used in step _1.1: API Access_.
 
-The authentication server validates the refresh token and - if valid - respond with a new token pair analogous to the response in _1.0: Login_. The client must replace both its access token and its refresh token with the newly received ones.
+The authentication server validates the refresh token and - if valid - respond with a new token pair analogous to the response in _1.0: Login_. The client must replace both its access token and its refresh token with the newly received ones. The server will immediately revoke the refresh token used. Therefore this token may no longer be used!
 
-If the server responds with the error code `401 - Unauthorized` the refresh token as expired. In this case no recovery option exists. The user must log in again to obtain a new token pair.
+If the server responds with the error code `401 - Unauthorized` the refresh token as expired or has been revoked. In this case no recovery option exists. The user must log in again to obtain a new token pair.
 
 ### Error Codes
-* `401 - Unauthorized`: the refresh token has expired. proceed to _1.0: Login_
+* `401 - Unauthorized`: the refresh token has expired or has been revoked. proceed to _1.0: Login_
 
 ## 1.3: Logout
-If the client wishes to log out, it must simply discard both tokens locally. Using JWT the server does not need to be contacted.
+If the client wishes to log out, it must simply discard both tokens locally. It should also contact the authentication server to immediately revoke the refresh token.
 
-However an `/auth/logout` endpoint still exists and is suggested to be used to ensure full compatibility of the client with potentially changing token systems. The client should always issue a POST-request to the `/auth/logout` endpoint and authenticate using its _refresh_ token. If a token system is used that supports token revocation, the server will then revoke the refresh token. The access token will however remain valid until it expires on its own.
+The client should always issue a POST-request to the `/auth/logout` endpoint and authenticate using its _refresh_ token. The server will then revoke the used refresh token.
 
 If the logout process has been successful the server will respond with the following response:
 ```json
@@ -88,10 +88,10 @@ If the logout process has been successful the server will respond with the follo
 }
 ```
 
-If the server responds with the error code `401 - Unauthorized` the refresh token has already expired and the user has therefore already been implicitly logged out.
+If the server responds with the error code `401 - Unauthorized` the refresh token has already expired or has been revoked and the user has therefore already been implicitly logged out.
 
 ### Error Codes
-* `401 - Unauthorized`: refresh token invalid or already expired. Can be ignored.
+* `401 - Unauthorized`: refresh token invalid, already expired or revoked. Can be ignored.
 
 # User Registration
 ## 2.0: Checking User Availability
