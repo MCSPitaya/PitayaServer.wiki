@@ -5,6 +5,7 @@ The relevant endpoints when working with files are:
 * /api/case/{case_id}/files
 * /api/case/{case_id}/file
 * /api/file/{file_id}
+* /api/file/{file_id}/content
 
 # 1: Add Files
 Files can be added to an existing case using a POST HTTP request to the endpoint `/api/case/{case_id}/file` (set encoding to: `multipart/form-data` and set key : `file` , value: `exampleFile.pdf `).
