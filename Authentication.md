@@ -16,12 +16,11 @@ The following is an example of the data encoded in each token:
 
 # 0: Endpoints
 The authentication system exposes multiple endpoints:
-* /auth/register
 * /auth/login
 * /auth/refresh
 * /auth/logout
-* /auth/usernameAvailable
-* /auth/emailAvailable
+*  /auth/usernameAvailable~ _deprecated_
+* ~/auth/emailAvailable~ _deprecated_
 
 # 1: Authentication Protocol
 ## 1.0: Login
@@ -92,41 +91,3 @@ If the server responds with the error code `401 - Unauthorized` the refresh toke
 
 ### Error Codes
 * `401 - Unauthorized`: refresh token invalid, already expired or revoked. Can be ignored.
-
-# User Registration
-## 2.0: Checking User Availability
-To check if a given username is available, contact the authentication server with a GET request under the endpoint `/auth/usernameAvailable?username=...`. This will check if the username provided in the `username` GET-parameter is available and respond in the format:
-
-```json
-{ "available":true }
-```
-or
-```json
-{ "available":false }
-```
-
-### Error Codes
-* `400 - Bad Request`: missing `username` parameter
-
-## 2.1: Checking Email Availability
-To check if a given email address is available, contact the authentication server with a GET request under the endpoint `/auth/emailAvailable?email=...`. This will check if the email address provided in the `email` GET-parameter is available and respond in the same format as _2.0: Checking User Availability_.
-
-### Error Codes
-* `400 - Bad Request`: missing `email` parameter
-
-## 2.2: User Registration
-The client contacts the authentication server with a POST-request to the endpoint `/auth/register` with the following payload:
-
-```json
-{
-  "username":"test",
-  "name":"Test User",
-  "email":"test@test.com",
-  "password":"password"
-}
-```
-
-The authentication server will validate the inputs and - if the username and email are both available - create a user with the given information. If the registration completes successfully, the server will directly authenticate the newly created user and respond with a valid token pair as in _1.0: Login_.
-
-### Error Codes
-* `400 - Bad Request`: payload structure or content invalid or username/email already taken
