@@ -82,6 +82,8 @@ Fields with a `null` value or that are missing are ignored and the remaining fie
 To get a list of all the users in the current firm, contact `GET /api/firm/users`. This will respond with a list of user information, where each entry is formatted like the response in _1.0 - User Information_.
 
 ## 2.3: Adding Users
+**This endpoint requires authorization: USER_CREATE**
+
 The client contacts the server with a POST-request to the endpoint `/api/firm/addUser` with the following payload:
 
 ```json
@@ -96,4 +98,5 @@ The client contacts the server with a POST-request to the endpoint `/api/firm/ad
 The server will validate the inputs and - if the username and email are both available - create a user with the given information.
 
 ### Error Codes
-* `400 - Bad Request` : payload structure or content invalid or username/email already taken
+* `400 - Bad Request` : payload structure or content invalid or username/email already taken.
+* `401 - Unauthorized` : The user has no authorization to create new users.
