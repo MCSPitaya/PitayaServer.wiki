@@ -19,8 +19,6 @@ The authentication system exposes multiple endpoints:
 * /auth/login
 * /auth/refresh
 * /auth/logout
-* ~/auth/usernameAvailable~ (_deprecated_)
-* ~/auth/emailAvailable~ (_deprecated_)
 
 # 1: Authentication Protocol
 ## 1.0: Login
