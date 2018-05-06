@@ -8,3 +8,4 @@ The Pitaya Server is divided up into multiple separate API's for different purpo
 * [[Firm API|User and Firm API]]
 * [[Case API|Case API]]
 * [[File API|Working with Files]]
+* [[Notification API|Notifications]]
