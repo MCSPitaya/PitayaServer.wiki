@@ -2,47 +2,109 @@ The file limit is 100MB per file currently.
 
 # 0: Endpoints
 The relevant endpoints when working with files are:
-* /api/case/{case_id}/files
-* /api/case/{case_id}/file
-* /api/file/{file_id}
-* /api/file/{file_id}/content
+* [/api/case/{case_id}/files (GET)](#11-list-files)
+* [/api/file/{file_id} (GET)](#12-get-file-information)
+* [/api/file/{file_id} (PATCH)](#13-update-file-information)
+* [/api/case/{case_id}/file (POST)](#21-add-files)
+* [/api/file/{file_id}/content (GET)](#22-download-files)
 
 # 1: Metadata Operations
 
 ## 1.1: List Files
-A list of all files for a specific case can be requested by sending a GET HTTP request to the endpoint `/api/case/{case_id}/files`.
+**This endpoint requires authorization: CASE_READ**
+
+To get a list of all the files within a case, contact `GET /api/case/{case_id}/files`. The server will respond with a list of all the files in the case, the user has access to. If a user has access to a file is determined by checking for each file, if the user has authorization **FILE_READ** for that file.
+Each list element will have the following format:
+
+```json
+{
+  "id":4,
+  "title":"test.jpg",
+  "created":"2018-05-04T22:21:02.000+0000",
+  "modified":"2018-05-04T22:21:02.000+0000"
+}
+```
+### Error Codes
+* `404 - Not Found` : There exists no case with the given `case_id` in the current firm.
+* `401 - Unauthorized` : The user has no authorization to read the case with the given `case_id`.
 
 ## 1.2: Get File Information
-Information about a file can be requested by sending a GET HTTP request to the endpoint `/api/file/{file_id}`. 
+**This endpoint requires authorization: FILE_READ**
 
-If the `revisions` field is `0`, all file data was deleted and only the metadata for this file exists on the server.
+To get detailed information about a specific file, contact `GET /api/file/{file_id}`. The server will - if the user is authorized to read the file - respond in the following format:
+
+```json
+{
+  "id":1,
+  "title":"test.jpg",
+  "revisions":3,
+  "created":"2018-05-04T22:21:02.000+0000",
+  "modified":"2018-05-04T22:21:02.000+0000",
+  "createdBy":{...},
+  "modifiedBy":{...}
+}
+```
+
+The nested objects for the fields `createdBy` and `modifiedBy` contain the user information of the user who created the file and the user who last edited the file. This user information is formatted as in [[User and Firm API#10-user-information]]. If the `revisions` field is `0`, all file revisions were deleted and only the metadata remains on the server.
+
+### Error Codes
+* `404 - Not Found` : There exists no file with the given `file_id` in the current firm.
+* `401 - Unauthorized` : The user has no authorization to read the requested file.
 
 ## 1.3: Update File Information
-Information about a file can be updated by sending a PATCH HTTP request to the endpoint `/api/file/{file_id}` with the payload:
+**This endpoint requires authorization: FILE_EDIT**
+
+To update the file information for a specific file, contact `PATCH /api/file/{file_id}` with the following payload:
+
 ```json
 {
   "name": "filename.pdf"
 }
 ```
-This example request would change the file name to "filename.pdf".
+
+The server will then - if authorized - update the file information.
+
+### Error Codes
+* `400 - Bad Request` : The request payload was invalid.
+* `404 - Not Found` : There exists no file with the given `file_id` in the current firm.
+* `401 - Unauthorized` : The user has no authorization to update the file information.
 
 # 2: File Operations
 ## 2.1: Add Files
-Files can be added to an existing case using a POST HTTP request to the endpoint `/api/case/{case_id}/file` (set encoding to: `multipart/form-data` and set key : `file` , value: `exampleFile.pdf `).
+**This endpoint requires authorization: CASE_CREATE_FILE**
 
-File names have to be unique case internally. 
+To create a new file in a case, contact `POST /api/case/{case_id}/file`. The encoding has to be set to `multipart/form-data` with key `file` and value `(filename)`. File names have to be unique per case.
+
+### Error Codes
+* `404 - Not Found` : There exists no case with the given `case_id` in the firm.
+* `401 - Unauthorized` : The user has no authorization to add new files to the given case.
 
 ## 2.2: Download Files
-Files can be downloaded by sending a GET HTTP request to the endpoint `/api/file/{file_id}/content`. The server will respond by sending the binary data of the file. The file name can be found in the header `Content-Disposition : attachment; filename=exampleFile.pdf`.
+**This endpoint requires authorization: FILE_READ**
 
-The most recent version of a specific file will be downloaded.
+To download the _newest_ revision of a given file, contact `GET /api/file/{file_id}/content`. The server will - if the user is authorized - respond by sending the binary data of the file. The filename will be sent in the header as:
+```
+Content-Disposition: attachment; filename=example.pdf
+```
+
+### Error Codes
+* `404 - Not Found` : There exists no file with the given `file_id` in the firm.
+* `401 - Unauthorized` : The user is not authorized to read the requested file.
 
 ## 2.3: Update File Content
-New versions of an existing file can be updated by sending a PATCH HTTP request to the endpoint `/api/file/{file_id}/content` (set encoding to: `multipart/form-data` and set key : `file` , value: `exampleFile.pdf`).
+**This endpoint requires authorization: FILE_MODIFY**
 
-This will not delete older versions of a file, but add a new revision to the existing file. 
+To create a new revision of an existing file, contact `PATCH /api/file/{file_id}/content`. The request format is identical to that in [2.1: Add Files](#21-add-files). This will not delete older revisions of the file.
+
+### Error Codes
+* `404 - Not Found` : There exists no file with the given `file_id` in the firm.
+* `401 - Unauthorized` : The user has no authorization to create new file revisions for the given file.
 
 ## 2.4: Delete File
-Files can be deleted by sending a DELETE HTTP request to the endpoint `/api/file/{file_id}`.
+**This endpoint requires authorization: FILE_DELETE**
 
-This will remove all the revisions of a specific file. Metadata is kept for traceability. 
+To delete all revisions of a file, contact `DELETE /api/file/{file_id}`. All file contents will be removed but the file metadata is kept for traceability.
+
+### Error Codes
+* `404 - Not Found` : There exists no file with the given `file_id` in the firm.
+* `401 - Unauthorized` : The user has no authorization to delete the file.
