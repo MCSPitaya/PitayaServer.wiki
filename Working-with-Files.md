@@ -7,6 +7,8 @@ The relevant endpoints when working with files are:
 * [/api/file/{file_id} (PATCH)](#13-update-file-information)
 * [/api/case/{case_id}/file (POST)](#21-add-files)
 * [/api/file/{file_id}/content (GET)](#22-download-files)
+* [/api/file/{file_id}/content (PATCH)](#23-update-file-contents)
+* [/api/file/{file_id} (DELETE)](#24-delete-file)
 
 # 1: Metadata Operations
 
