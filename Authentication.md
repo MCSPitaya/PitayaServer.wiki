@@ -16,12 +16,11 @@ The following is an example of the data encoded in each token:
 
 # 0: Endpoints
 The authentication system exposes multiple endpoints:
-* /auth/login
-* /auth/refresh
-* /auth/logout
+* [/auth/login](#1-login)
+* [/auth/refresh](#3-token-renewal)
+* [/auth/logout](#4-logout)
 
-# 1: Authentication Protocol
-## 1.0: Login
+# 1: Login
 The client contacts the authentication server with a POST-request to the `/auth/login` endpoint with the following payload:
 ```json
 {
@@ -46,33 +45,33 @@ Note: while the two tokens look very similar they are actually distinct and inco
 * `401 - Unauthorized`: the credentials were invalid
 * `400 - Bad Request`: the request payload has an invalid structure
 
-## 1.1: API Access
+# 2: API Access
 All API endpoints are protected and only accessible with proper authentication. Therefore in all API requests the client has to send its access token in the request header using the format:
 
 ```
 Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiIxIiwiaWF0IjoxNTI0NjQzNDU3LCJleHAiOjE1MjQ2NDQzNTd9.5V7SlD3JYZCJ2W5mOvx9rcEfy4c8hrULuLeDQrG28mucHDu9mboRj7SL4aKbHccNyd4FgzNQUP8m2erPinwMjg
 ```
 
-If the access token is ever rejected (error code `401 - Unauthorized`) it must be considered as expired. In this case the client must proceed to step _1.2: Token Renewal_ before repeating the request.
+If the access token is ever rejected (error code `401 - Unauthorized`) it must be considered as expired. In this case the client must proceed to step _3: Token Renewal_ before repeating the request.
 
 Note: Before issuing large requests (i.e. file upload) it is recommended to first test the access token by issuing a GET-request to the endpoint `/api/heartbeat`. If this fails with the error code `401 - Unauthorized`, the token has expired and must be refreshed. Testing the token using the `/api/heartbeat` endpoint does however _not_ guarantee that the token will be accepted in the subsequent requests as it may expire in between. Therefore proper expiration handling must be implemented for all requests.
 
 ### Error Codes
 * `401 - Unauthorized`: The access token is missing, invalid or expired
-  * if logged in, proceed to _1.2: Token Renewal_
-  * otherwise proceed to _1.0: Login_
+  * if logged in, proceed to _3: Token Renewal_
+  * otherwise proceed to _1: Login_
 
-## 1.2: Token Renewal
-If the access token ever expires a fresh one can be obtained as long as the refresh token is still valid. To obtain a new token pair, the client must issue a POST-request to the `/auth/refresh` endpoint and authenticate itself using the refresh token. The authentication is done in the same header format as used in step _1.1: API Access_.
+# 3: Token Renewal
+If the access token ever expires a fresh one can be obtained as long as the refresh token is still valid. To obtain a new token pair, the client must issue a POST-request to the `/auth/refresh` endpoint and authenticate itself using the refresh token. The authentication is done in the same header format as used in step _2: API Access_.
 
-The authentication server validates the refresh token and - if valid - respond with a new token pair analogous to the response in _1.0: Login_. The client must replace both its access token and its refresh token with the newly received ones. The server will immediately revoke the refresh token used. Therefore this token may no longer be used!
+The authentication server validates the refresh token and - if valid - respond with a new token pair analogous to the response in _1: Login_. The client must replace both its access token and its refresh token with the newly received ones. The server will immediately revoke the refresh token used. Therefore this token may no longer be used!
 
 If the server responds with the error code `401 - Unauthorized` the refresh token as expired or has been revoked. In this case no recovery option exists. The user must log in again to obtain a new token pair.
 
 ### Error Codes
-* `401 - Unauthorized`: the refresh token has expired or has been revoked. proceed to _1.0: Login_
+* `401 - Unauthorized`: the refresh token has expired or has been revoked. proceed to _1: Login_
 
-## 1.3: Logout
+# 4: Logout
 If the client wishes to log out, it must simply discard both tokens locally. It should also contact the authentication server to immediately revoke the refresh token.
 
 The client should always issue a POST-request to the `/auth/logout` endpoint and authenticate using its _refresh_ token. The server will then revoke the used refresh token.
