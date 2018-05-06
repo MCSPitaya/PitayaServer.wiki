@@ -6,6 +6,7 @@
   - [/api/firm/info (POST)](#21-updating-firm-information)
   - [/api/firm/users (GET)](#22-firm-user-list)
   - [/api/firm/addUser (POST)](#23-adding-users)
+  - /api/court (GET)
 
 # 1. User Information
 ## 1.0 User Information
@@ -100,3 +101,23 @@ The server will validate the inputs and - if the username and email are both ava
 ### Error Codes
 * `400 - Bad Request` : payload structure or content invalid or username/email already taken.
 * `401 - Unauthorized` : The user has no authorization to create new users.
+
+# 3. Court Information
+## 3.1 Court List
+To get a list of all the courts, contact `GET /api/court`. This will respond with information about the courts in the following format:
+
+```json
+[
+  {
+    "id": 1,
+    "name": "Kanzlei Schlichtungsbehörde",
+    "street": "Bäumleingasse",
+    "number": "5",
+    "city": "Basel",
+    "zipCode": "4051",
+    "telNumber": "+41 61 267 64 39",
+    "email": null
+  },
+  ...
+]
+```
