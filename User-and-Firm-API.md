@@ -6,7 +6,7 @@
   - [/api/firm/info (POST)](#21-updating-firm-information)
   - [/api/firm/users (GET)](#22-firm-user-list)
   - [/api/firm/addUser (POST)](#23-adding-users)
-  - /api/court (GET)
+  - [/api/court (GET)](#31-court-list)
 
 # 1. User Information
 ## 1.0 User Information
