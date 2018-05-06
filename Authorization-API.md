@@ -40,9 +40,9 @@ authorize(user, file) {
 * [/api/user/{uid}/rights (GET)](#21-user-rights)
 * [/api/user/{uid}/rights/case/{cid} (GET)](#22-user-case-rights)
 * [/api/user/{uid}/rights/file/{fid} (GET)](#23-user-file-rights)
-* [/api/user/{uid}/rights (PATCH)](#31-user-rights)
-* [/api/user/{uid}/rights/case/{cid} (PATCH)](#32-user-case-rights)
-* [/api/user/{uid}/rights/file/{fid} (PATCH)](#33-user-file-rights)
+* [/api/user/{uid}/rights (PATCH)](#31-updating-user-rights)
+* [/api/user/{uid}/rights/case/{cid} (PATCH)](#32-updating-user-case-rights)
+* [/api/user/{uid}/rights/file/{fid} (PATCH)](#33-updating-user-file-rights)
 
 # 1: Reading your own Rights
 Each user is capable of reading his owh auth-codes on all 3 levels. This can e.g. be used by the client to enable/disable funcations that are not usable by a specific user. For the following 3 endpoints the response will always be of the format:
