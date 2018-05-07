@@ -1,12 +1,12 @@
 # 0. Endpoints
-  - /api/client (GET)
-  - /api/client (POST)
-  - /api/client/{client_id} (GET)
-  - /api/client/{client_id} (PATCH)
+  - [/api/client (GET)](#11-client-list)
+  - [/api/client (POST)](#12-create-client)
+  - [/api/client/{client_id} (GET)](#13-get-client)
+  - [/api/client/{client_id} (PATCH)](#14-edit-client)
 
 # 1. Client Information
 ## 1.1 Client List
-To get a list of all the clients, contact `GET /api/client `. This will respond with information about the clients in the following format:
+To get a list of all the clients of a specific firm, contact `GET /api/client `. This will respond with information about the clients in the following format:
 
 ```json
 [
