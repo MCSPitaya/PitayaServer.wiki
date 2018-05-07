@@ -1,6 +1,8 @@
+# 0. Endpoints
+  - [/api/court (GET)](#11-court-list)
 
-# 3. Court Information
-## 3.1 Court List
+# 1. Court Information
+## 1.1 Court List
 To get a list of all the courts, contact `GET /api/court`. This will respond with information about the courts in the following format:
 
 ```json
