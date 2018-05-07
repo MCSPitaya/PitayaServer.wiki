@@ -77,7 +77,7 @@ Fields with a `null` value or that are missing are ignored and the remaining fie
 
 ### Error Codes
 * `400 - Bad Request` : The request payload has an invalid format.
-* `401 - Unauthorized` : The user does not have the authorization to modify firm information.
+* `403 - Forbidden` : The user does not have the authorization to modify firm information.
 
 ## 2.2 Firm User List
 To get a list of all the users in the current firm, contact `GET /api/firm/users`. This will respond with a list of user information, where each entry is formatted like the response in _1.0 - User Information_.
@@ -100,7 +100,7 @@ The server will validate the inputs and - if the username and email are both ava
 
 ### Error Codes
 * `400 - Bad Request` : payload structure or content invalid or username/email already taken.
-* `401 - Unauthorized` : The user has no authorization to create new users.
+* `403 - Forbidden` : The user has no authorization to create new users.
 
 # 3. Court Information
 ## 3.1 Court List
