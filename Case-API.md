@@ -27,6 +27,7 @@ The two timestamps `created` and `modified` are _always_ provided as [UTC](https
 To create a new case, contact `POST /api/case` with the following request payload:
 ```json
 {
+  "courtId":...,
   "title":...,
   "number":...,
   "description":...
