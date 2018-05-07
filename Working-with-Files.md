@@ -28,7 +28,7 @@ Each list element will have the following format:
 ```
 ### Error Codes
 * `404 - Not Found` : There exists no case with the given `case_id` in the current firm.
-* `401 - Unauthorized` : The user has no authorization to read the case with the given `case_id`.
+* `403 - Forbidden` : The user has no authorization to read the case with the given `case_id`.
 
 ## 1.2: Get File Information
 **This endpoint requires authorization: FILE_READ**
@@ -51,7 +51,7 @@ The nested objects for the fields `createdBy` and `modifiedBy` contain the user 
 
 ### Error Codes
 * `404 - Not Found` : There exists no file with the given `file_id` in the current firm.
-* `401 - Unauthorized` : The user has no authorization to read the requested file.
+* `403 - Forbidden` : The user has no authorization to read the requested file.
 
 ## 1.3: Update File Information
 **This endpoint requires authorization: FILE_EDIT**
@@ -69,7 +69,7 @@ The server will then - if authorized - update the file information.
 ### Error Codes
 * `400 - Bad Request` : The request payload was invalid.
 * `404 - Not Found` : There exists no file with the given `file_id` in the current firm.
-* `401 - Unauthorized` : The user has no authorization to update the file information.
+* `403 - Forbidden` : The user has no authorization to update the file information.
 
 # 2: File Operations
 ## 2.1: Add Files
@@ -79,7 +79,7 @@ To create a new file in a case, contact `POST /api/case/{case_id}/file`. The enc
 
 ### Error Codes
 * `404 - Not Found` : There exists no case with the given `case_id` in the firm.
-* `401 - Unauthorized` : The user has no authorization to add new files to the given case.
+* `403 - Forbidden` : The user has no authorization to add new files to the given case.
 
 ## 2.2: Download Files
 **This endpoint requires authorization: FILE_READ**
@@ -91,7 +91,7 @@ Content-Disposition: attachment; filename=example.pdf
 
 ### Error Codes
 * `404 - Not Found` : There exists no file with the given `file_id` in the firm.
-* `401 - Unauthorized` : The user is not authorized to read the requested file.
+* `403 - Forbidden` : The user is not authorized to read the requested file.
 
 ## 2.3: Update File Content
 **This endpoint requires authorization: FILE_MODIFY**
@@ -100,7 +100,7 @@ To create a new revision of an existing file, contact `PATCH /api/file/{file_id}
 
 ### Error Codes
 * `404 - Not Found` : There exists no file with the given `file_id` in the firm.
-* `401 - Unauthorized` : The user has no authorization to create new file revisions for the given file.
+* `403 - Forbidden` : The user has no authorization to create new file revisions for the given file.
 
 ## 2.4: Delete File
 **This endpoint requires authorization: FILE_DELETE**
@@ -109,4 +109,4 @@ To delete all revisions of a file, contact `DELETE /api/file/{file_id}`. All fil
 
 ### Error Codes
 * `404 - Not Found` : There exists no file with the given `file_id` in the firm.
-* `401 - Unauthorized` : The user has no authorization to delete the file.
+* `403 - Forbidden` : The user has no authorization to delete the file.
