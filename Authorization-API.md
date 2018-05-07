@@ -88,7 +88,7 @@ The responses for the following 3 endpoints are all formatted identically to tho
 To get a list of all auth-codes of a specific user, contact `GET /api/user/{uid}/rights`.
 
 ### Error Codes
-* `401 - Unauthorized` : The user has no authorization to read auth-codes of other firm members.
+* `403 - Forbidden` : The user has no authorization to read auth-codes of other firm members.
 * `404 - Not Found` : There exists no user with the given `uid` in the firm.
 
 # 2.2: User Case Rights
@@ -97,7 +97,7 @@ To get a list of all auth-codes of a specific user, contact `GET /api/user/{uid}
 To get a list of all auth-codes of a specific user and a given case, contact `GET /api/user/{uid}/case/{cid}`.
 
 ### Error Codes
-* `401 - Unauthorized` : The user has no authorization to read auth-codes of other firm members in the current case.
+* `403 - Forbidden` : The user has no authorization to read auth-codes of other firm members in the current case.
 * `404 - Not Found` : The specified user or case does not exist in the firm.
 
 # 2.3: User File Rights
@@ -106,7 +106,7 @@ To get a list of all auth-codes of a specific user and a given case, contact `GE
 To get a list of all auth-copdes of a specific user and a given file, contact `GET /api/user/{uid}/file/{fid}.
 
 ### Error Codes
-* `401 - Unauthorized` : The user has no authorization to read the auth-codes of other firm members in the current file.
+* `403 - Forbidden` : The user has no authorization to read the auth-codes of other firm members in the current file.
 * `404 - Not Found` : The specified user or file does not exist in the firm.
 
 # 3: Updating the Rights of other Firm Members
@@ -126,7 +126,7 @@ To update the auth-codes of another user, contact `PATCH /api/user/{uid}`.
 
 ### Error Codes
 * `400 - Bad Request` : The payload is invalid or the user tries to change his own rights.
-* `401 - Unauthorized` : The user is not authorized to update the rights of firm members.
+* `403 - Forbidden` : The user is not authorized to update the rights of firm members.
 * `404 - Not Found` : The specified user does not exists in the firm.
 
 ## 3.2 Updating User Case Rights
@@ -136,7 +136,7 @@ To update the auth-codes of another user in a specific case, contact `PATCH /api
 
 ### Error Codes
 * `400 - Bad Request` : The payload is invalid or the user tries to change his own rights.
-* `401 - Unauthorized` : The user is not authorized to update the rights of firm members in the specified case.
+* `403 - Forbidden` : The user is not authorized to update the rights of firm members in the specified case.
 * `404 - Not Found` : The specified user or case does not exists in the firm.
 
 ## 3.3 Updating User File Rights
@@ -146,5 +146,5 @@ To update the auth-codes of another user in a specific file, contact `PATCH /api
 
 ### Error Codes
 * `400 - Bad Request` : The payload is invalid or the user tries to change his own rights.
-* `401 - Unauthorized` : The user is not authorized to update the rights of firm members in the specified file.
+* `403 - Forbidden` : The user is not authorized to update the rights of firm members in the specified file.
 * `404 - Not Found` : The specified user or file does not exists in the firm.
