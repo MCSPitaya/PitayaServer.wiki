@@ -52,7 +52,7 @@ To get a list of the changes done to the firm, its cases or files, contact `GET 
 To get a list of the changes done to a case and its files, contact `GET /api/case/{cid}/changes`.
 
 ### Error Codes
-* `401 - Unauthorized` : The user is not authorized to read the case - and by extension its changes.
+* `403 - Forbidden` : The user is not authorized to read the case - and by extension its changes.
 * `404 - Not Found`: The specified case does not exist in the firm.
 
 # 1.4: File Changes
@@ -61,6 +61,5 @@ To get a list of the changes done to a case and its files, contact `GET /api/cas
 To get a list of the changes done to a file, contact `GET /api/file/{fid}/changes`.
 
 ### Error Codes
-* `401 - Unauthorized` : The user is not authorized to read the file - and by extension its changes.
+* `403 - Forbidden` : The user is not authorized to read the file - and by extension its changes.
 * `404 - Not Found`: The specified file does not exist in the firm.
-
