@@ -36,7 +36,7 @@ To create a new case, contact `POST /api/case` with the following request payloa
 
 ### Error Codes
 * `400 - Bad Request` : The payload was invalid.
-* `401 - Unauthorized` : The user is missing authorization to create new cases.
+* `403 - Forbidden` : The user is missing authorization to create new cases.
 
 # 3. Case Details
 **This endpoint requires authorization: CASE_READ**
@@ -60,7 +60,7 @@ The nested objects for the fields `createdBy` and `modifiedBy` contain the user 
 
 ### Error Codes
 * `404 - Not Found` : The current firm has no case with the given `id`.
-* `401 - Unauthorized` : The current user has no authorization to read the case with the given `id`.
+* `403 - Forbidden` : The current user has no authorization to read the case with the given `id`.
 
 # 4. Updating Case Details
 **This endpoint requires authorization: CASE_MODIFY**
