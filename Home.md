@@ -13,7 +13,7 @@ The Pitaya Server is divided up into multiple separate API's for different purpo
 * [[Courts API]]
 
 # HTTP Status Codes
-The Pitaya Server tries to follow the HTTP/1.1 specification as closely as possible (and sensible). The following is a summary of the status codes the Pitaya Server is using:
+The Pitaya Server tries to follow the HTTP/1.1 specification as closely as possible. The following is a summary of the status codes the Pitaya Server is using:
 
 * `200 - OK` : The server has processed the request and is sending back the relevant data.
 * `204 - NO CONTENT` : The server has processed the request but has no data to send back.
