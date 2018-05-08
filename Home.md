@@ -23,3 +23,4 @@ The Pitaya Server tries to follow the HTTP/1.1 specification as closely as possi
 * `404 - NOT FOUND` : The requested entity could not be found.
 * `405 - METHOD NOT ALLOWED` : The sent HTTP verb is not supported for the request URL.
 * `500 - INTERNAL SERVER ERROR` : An unknown exception occurred while processing the request.
+* `501 - NOT IMPLEMENTED` : The endpoint has not yet been implemented but will be working soon.
