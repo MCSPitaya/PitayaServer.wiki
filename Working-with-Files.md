@@ -21,9 +21,10 @@ Each list element will have the following format:
 ```json
 {
   "id":4,
-  "title":"test.jpg",
+  "name":"test.jpg",
   "created":"2018-05-04T22:21:02.000+0000",
-  "modified":"2018-05-04T22:21:02.000+0000"
+  "modified":"2018-05-04T22:21:02.000+0000",
+  "revisions":2,
 }
 ```
 ### Error Codes
@@ -38,7 +39,7 @@ To get detailed information about a specific file, contact `GET /api/file/{file_
 ```json
 {
   "id":1,
-  "title":"test.jpg",
+  "name":"test.jpg",
   "revisions":3,
   "created":"2018-05-04T22:21:02.000+0000",
   "modified":"2018-05-04T22:21:02.000+0000",
