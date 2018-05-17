@@ -11,6 +11,7 @@ The Pitaya Server is divided up into multiple separate API's for different purpo
 * [[File API|Working with Files]]
 * [[Notification API|Notifications]]
 * [[Courts API]]
+* [[Push Notifications (SSE)|Server-Sent Events]]
 
 # HTTP Status Codes
 The Pitaya Server tries to follow the HTTP/1.1 specification as closely as possible. The following is a summary of the status codes the Pitaya Server is using:
