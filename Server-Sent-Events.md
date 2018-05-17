@@ -14,13 +14,13 @@ Since PitayaServer uses a complex authorization scheme, it is unable to provide 
   "data": [...]
 }
 ```
-Note: SSE delivers the data in plain text and not as JSON, however in the Angular client, the data is accessible trough the JavaScript object format shown here.
+Note: SSE delivers the data in plain text and not as JSON, however in the Angular client, the data is accessible through the format shown here.
 
 # Endpoints
  - `GET /api/heartbeat/events` : a simple SSE-Source for testing purposes. Sends with an event of type `tick` every 10 seconds.
- - `GET /api/case/events` : Sends events whenever any case in the firm has changed in a way that may affects the case list. This includes adding new cases and changing case metadata.
+ - `GET /api/case/events` : Sends events whenever any case in the firm has changed in a way that might affect the case list. This includes adding new cases and changing case metadata.
 
-# Usage
+# Client-Side Usage
 Use the module [ng-event-source](https://www.npmjs.com/package/ng-event-source).
 
 ```ts
@@ -46,4 +46,26 @@ eventSource.onerror = (e) => {
 // Close the event source (should be done in ngOnDestroy)
 eventSource.close();
 
+```
+
+# Server-Side Usage
+The core functionality of SSE is abstracted away in the `SSEService`. this service handles creation of new streams, message routing and eviction of dead connections.
+
+To provide an SSE endpoint, implement the following method:
+```java
+private @Autowired SSEService sse;
+private @Autowired SecurityFacade security;
+
+@GetMapping("/api/heartbeat/events")
+public SseEmitter getEventStream() {
+    Long firmId = security.getCurrentFirmId();
+    //create(firmId, endpoint)
+    return sse.create(firmId, "heartbeat");
+}
+```
+
+To send an event to all clients registered on that endpoint call:
+```java
+//emit(firmId, endpoint, type, data)
+sse.emit(1L, "heartbeat", "tick", new Date());
 ```
