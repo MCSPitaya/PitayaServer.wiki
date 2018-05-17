@@ -7,11 +7,14 @@ SSE uses HTTP Streaming to provide data to the clients. To subscribe to an SSE e
 Since the number of parallel HTTP connections to a single server is limited, the client SHOULD only subscribe to one event source at any given time.
 
 # Data Delivery
-Since PitayaServer uses a complex authorization scheme, it is unable to provide the updated data directly through SSE lest it be unnecessarily complex. Therefore it only provides a simple notification via SSE and delegates the fetching of the new data to the clients. Usually whenever a client received the notification, it should request the new data directly. All notifications share the format, where `event` represents the event type to be listened for, and `data` a payload string providing the client with additional information about the event itself:
+Since PitayaServer uses a complex authorization scheme, it is unable to provide the updated data directly through SSE lest it be unnecessarily complex. Therefore it only provides a simple notification via SSE and delegates the fetching of the new data to the clients. Usually whenever a client received the notification, it should request the new data directly. All notifications share the same format, where `event` represents the event type to be listened for, and `data` a payload string providing the client with additional information about the event itself:
+```json
+{
+  "event": "update",
+  "data": [...]
+}
 ```
-event: update
-data: [...]
-```
+Note: SSE delivers the data in plain text and not as JSON, however in the Angular client, the data is accessible trough the JavaScript object format shown here.
 
 # Endpoints
  - `GET /api/heartbeat/events` : a simple SSE-Source for testing purposes. Sends with an event of type `tick` every 10 seconds.
