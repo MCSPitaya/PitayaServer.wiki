@@ -5,6 +5,7 @@ The relevant endpoints when working with files are:
 * [/api/case/{case_id}/files (GET)](#11-list-files)
 * [/api/file/{file_id} (GET)](#12-get-file-information)
 * [/api/file/{file_id} (PATCH)](#13-update-file-information)
+* [/api/file/{file_id}/addToCase/{case_id}](#14-add-to-second-case)
 * [/api/case/{case_id}/file (POST)](#21-add-files)
 * [/api/file/{file_id}/content (GET)](#22-download-files)
 * [/api/file/{file_id}/content (PATCH)](#23-update-file-contents)
@@ -74,6 +75,16 @@ The server will then - if authorized - update the file information.
 * `400 - Bad Request` : The request payload was invalid.
 * `404 - Not Found` : There exists no file with the given `file_id` in the current firm.
 * `403 - Forbidden` : The user has no authorization to update the file information.
+
+## 1.4: Add To Second Case
+**This endpoint requires authorization: FILE_EDIT, CASE_CREATE_FILE**
+
+To add an existing file to a second (or n-th) case, contact `POST /api/file/{file_id}/addToCase/{case_id}` with `file_id` being the id of the file to be added to another case and `case_id` being the target case the file should be added to.
+
+### Error Codes
+* `404 - Not Found` : There exists no file with the given `file_id` or case with the given `case_id` in the firm.
+* `403 - Forbidden` : The user misses the authorization `FILE_EDIT` on the referenced file or `CASE_CREATE_FILE` on the referenced case.
+* `400 - Bad Request` : The file is already a member of the referenced case.
 
 # 2: File Operations
 ## 2.1: Add Files
