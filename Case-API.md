@@ -65,4 +65,13 @@ The nested objects for the fields `createdBy` and `modifiedBy` contain the user 
 # 4. Updating Case Details
 **This endpoint requires authorization: CASE_MODIFY**
 
-_NOTE: this endpoint is not yet implemented_
+To update case details, issue a request of the format:
+```json
+{
+  "courtId":...,
+  "title":...,
+  "number":...,
+  "description":...
+}
+```
+Fields that should remain unchanged can be set to `null` or skipped completely.
