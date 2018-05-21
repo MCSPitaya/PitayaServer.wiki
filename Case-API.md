@@ -75,3 +75,7 @@ To update case details, issue a request of the format:
 }
 ```
 Fields that should remain unchanged can be set to `null` or skipped completely.
+
+### Error Codes
+* `404 - Not Found` : The current firm has no case with the given `id` or there exists no court with the given `courtId`.
+* `403 - Forbidden` : The current user has no authorization to modify the case with the given `id`.
