@@ -44,11 +44,14 @@ To get detailed information about a specific file, contact `GET /api/file/{file_
   "created":"2018-05-04T22:21:02.000+0000",
   "modified":"2018-05-04T22:21:02.000+0000",
   "createdBy":{...},
-  "modifiedBy":{...}
+  "modifiedBy":{...},
+  "cases":{...}
 }
 ```
 
 The nested objects for the fields `createdBy` and `modifiedBy` contain the user information of the user who created the file and the user who last edited the file. This user information is formatted as in [[User and Firm API#10-user-information]]. If the `revisions` field is `0`, all file revisions were deleted and only the metadata remains on the server.
+
+The nested object `cases` contains a list of all the cases that are readable by the current user and to which the file belongs to. The format of each entry is the same as for the [case list](Case-API#1-case-list).
 
 ### Error Codes
 * `404 - Not Found` : There exists no file with the given `file_id` in the current firm.
